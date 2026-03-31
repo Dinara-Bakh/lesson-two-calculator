@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор валют</title>
+
+    <!-- ================= СТИЛИ ================= -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .converter {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            background: #4facfe;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ================= UI ================= -->
+<div class="converter">
+    <h2>💱 Конвертер валют</h2>
+
+    <!-- Ввод суммы -->
+    <input type="number" id="amount" placeholder="Введите сумму" value="1">
+
+    <!-- Валюта ИЗ -->
+    <select id="fromCurrency">
+        <option value="USD">USD — Доллар</option>
+        <option value="EUR">EUR — Евро</option>
+        <option value="GBP">GBP — Фунт</option>
+        <option value="RUB">RUB — Рубль</option>
+    </select>
+
+    <!-- Валюта В -->
+    <select id="toCurrency">
+        <option value="EUR">EUR — Евро</option>
+        <option value="USD">USD — Доллар</option>
+        <option value="GBP">GBP — Фунт</option>
+        <option value="RUB">RUB — Рубль</option>
+    </select>
+
+    <!-- Кнопка -->
+    <button onclick="convertCurrency()">Конвертировать</button>
+
+    <!-- Результат -->
+    <div class="result" id="result">Результат появится здесь</div>
+</div>
+
+<!-- ================= ЛОГИКА ================= -->
+<script>
+    /*
+    ==========================================
+    ФУНКЦИЯ КОНВЕРТАЦИИ
+    ==========================================
+    */
+    async function convertCurrency() {
+
+        // Получаем значения из UI
+        const amount = document.getElementById("amount").value;
+        const from = document.getElementById("fromCurrency").value;
+        const to = document.getElementById("toCurrency").value;
+
+        // Проверка
+        if (amount === "" || amount <= 0) {
+            alert("Введите корректную сумму");
+            return;
+        }
+
+        try {
+            // API с курсами валют
+            const response = await fetch(`https://api.exchangerate-api.com/v4/latest/${from}`);
+            const data = await response.json();
+
+            // Получаем курс нужной валюты
+            const rate = data.rates[to];
+
+            // Конвертация
+            const result = (amount * rate).toFixed(2);
+
+            // Вывод результата
+            document.getElementById("result").innerText =
+                `${amount} ${from} = ${result} ${to}`;
+
+        } catch (error) {
+            document.getElementById("result").innerText =
+                "Ошибка загрузки курса 😢";
+            console.error(error);
+        }
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Семья и бюджет — конвертер валют и учёт доходов и расходов в браузере.">
+    <title>Семья & Бюджет — главная</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+    <div class="bg-stage" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <header class="site-header">
+        <a href="index.html" class="site-logo">Семья & Бюджет</a>
+        <nav class="site-nav" aria-label="Основное меню">
+            <a href="index.html" class="is-active">Главная</a>
+            <a href="converter.html">Конвертер</a>
+            <a href="budget.html">Учёт</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="landing-hero">
+            <h1>Деньги под контролем — без лишних приложений</h1>
+            <p class="lead">
+                Простой веб-инструмент для семьи: актуальные курсы валют с графиком и личный учёт доходов и расходов.
+                Всё работает в браузере; данные бюджета хранятся только у вас на устройстве.
+            </p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="converter.html">Открыть конвертер</a>
+                <a class="btn btn-ghost" href="budget.html">Вести учёт</a>
+            </div>
+        </section>
+
+        <p class="section-title">Возможности</p>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <span class="feature-icon" aria-hidden="true">💱</span>
+                <h2>Конвертер валют</h2>
+                <p>Мгновенный пересчёт при вводе, обмен валют одной кнопкой, история курса за 30 дней на графике (для поддерживаемых пар).</p>
+                <a class="btn btn-ghost" href="converter.html">Перейти</a>
+            </article>
+            <article class="feature-card">
+                <span class="feature-icon" aria-hidden="true">📒</span>
+                <h2>Учёт доходов и расходов</h2>
+                <p>Добавляйте операции, смотрите баланс и сводку. Экспорт и импорт JSON — чтобы не потерять данные при смене браузера.</p>
+                <a class="btn btn-ghost" href="budget.html">Перейти</a>
+            </article>
+            <article class="feature-card">
+                <span class="feature-icon" aria-hidden="true">🔒</span>
+                <h2>Без регистрации</h2>
+                <p>Сайт статический: откройте файлы локально или разместите на любом хостинге статики. Курсы подгружаются с публичных API.</p>
+                <a class="btn btn-ghost" href="#howto">Как запустить</a>
+            </article>
+        </div>
+
+        <footer class="site-footer" id="howto">
+            <p>Проект в репозитории: откройте <code>index.html</code> в браузере или поднимите любой статический сервер.</p>
+            <p style="margin-top:8px;">Курсы: Exchange Rate API и Frankfurter · только для личного использования</p>
+        </footer>
+    </main>
+</body>
+</html>

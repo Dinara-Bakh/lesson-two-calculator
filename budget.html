@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Учёт доходов и расходов семьи в браузере.">
+    <title>Учёт бюджета — Семья & Бюджет</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/budget.css">
+</head>
+<body>
+    <div class="bg-stage" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <header class="site-header">
+        <a href="index.html" class="site-logo">Семья & Бюджет</a>
+        <nav class="site-nav" aria-label="Основное меню">
+            <a href="index.html">Главная</a>
+            <a href="converter.html">Конвертер</a>
+            <a href="budget.html" class="is-active">Учёт</a>
+        </nav>
+    </header>
+
+    <main class="page-shell">
+        <section class="landing-hero" style="padding-top:0;padding-bottom:24px;">
+            <h1 style="font-size:1.65rem;">Учёт доходов и расходов</h1>
+            <p class="lead" style="margin-bottom:0;">Суммы в условных рублях. Данные в <code style="background:rgba(0,0,0,.25);padding:2px 8px;border-radius:6px;">localStorage</code> этого браузера — сделайте экспорт, если смените устройство.</p>
+        </section>
+
+        <div class="budget-grid">
+            <div class="budget-card">
+                <h2>Новая операция</h2>
+                <form id="formBudget" class="budget-form">
+                    <div>
+                        <label for="txType">Тип</label>
+                        <select id="txType" name="type">
+                            <option value="income">Доход</option>
+                            <option value="expense">Расход</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div>
+                            <label for="txAmount">Сумма (₽)</label>
+                            <input type="number" id="txAmount" name="amount" min="0" step="any" placeholder="0" required inputmode="decimal">
+                        </div>
+                        <div>
+                            <label for="txDate">Дата</label>
+                            <input type="date" id="txDate" name="date">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="txCategory">Категория</label>
+                        <input type="text" id="txCategory" name="category" placeholder="Например: Продукты, Зарплата" maxlength="80">
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Добавить</button>
+                </form>
+            </div>
+
+            <div class="budget-card">
+                <h2>Сводка</h2>
+                <div class="balance-strip">
+                    <div class="balance-pill income">
+                        <div class="label">Доходы</div>
+                        <div class="value" id="sumIncome">0 ₽</div>
+                    </div>
+                    <div class="balance-pill expense">
+                        <div class="label">Расходы</div>
+                        <div class="value" id="sumExpense">0 ₽</div>
+                    </div>
+                    <div class="balance-pill net">
+                        <div class="label">Баланс</div>
+                        <div class="value" id="sumNet">0 ₽</div>
+                    </div>
+                </div>
+                <div class="toolbar">
+                    <button type="button" class="btn btn-ghost" id="btnExport">Экспорт JSON</button>
+                    <label class="btn btn-ghost" style="cursor:pointer;">
+                        Импорт JSON
+                        <input type="file" id="fileImport" accept="application/json,.json" class="hidden">
+                    </label>
+                </div>
+                <div class="transactions-table-wrap">
+                    <table class="transactions-table" aria-label="Список операций">
+                        <thead>
+                            <tr>
+                                <th>Дата</th>
+                                <th>Тип</th>
+                                <th>Категория</th>
+                                <th>Сумма</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="txBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer class="site-footer">
+            <p><a href="index.html">На главную</a> · <a href="converter.html">Конвертер валют</a></p>
+        </footer>
+    </main>
+
+    <script src="assets/js/budget.js"></script>
+</body>
+</html>
