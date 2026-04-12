@@ -17,3 +17,7 @@ npm-debug.log*
 # Optional local env
 .env
 .env.local
+
+# Node / Vite
+node_modules/
+dist/

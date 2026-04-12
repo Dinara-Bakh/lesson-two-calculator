@@ -1,0 +1,230 @@
+/* Учёт бюджета — сетка карточек, таблица, баланс */
+
+.budget-page .landing-hero {
+  padding-top: 0;
+  padding-bottom: 24px;
+}
+
+.budget-page .landing-hero h1 {
+  font-size: clamp(1.45rem, 3vw, 1.65rem);
+}
+
+.budget-page .landing-hero .lead {
+  margin-bottom: 0;
+}
+
+.budget-page .lead code {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 2px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stroke);
+  font-size: 0.9em;
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.budget-card {
+  position: relative;
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-panel);
+  border: 1px solid var(--stroke);
+  box-shadow: var(--shadow-elevated);
+  backdrop-filter: blur(20px);
+  animation: fade-up 0.7s var(--ease-out-expo) both;
+}
+
+.budget-card:nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.budget-card h2 {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 20px;
+}
+
+.budget-form label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.budget-form input,
+.budget-form select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--stroke);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.budget-form input:focus,
+.budget-form select:focus {
+  border-color: var(--stroke-strong);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.budget-form .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.budget-form .row > div {
+  min-width: 0;
+}
+
+.budget-form .btn-primary {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.balance-strip {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.balance-pill {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stroke);
+  background: rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s var(--ease-out-expo), border-color 0.25s;
+}
+
+.balance-pill:hover {
+  transform: translateX(4px);
+  border-color: var(--stroke-strong);
+}
+
+.balance-pill .label {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.balance-pill .value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.balance-pill.income {
+  border-left: 3px solid var(--success);
+}
+
+.balance-pill.expense {
+  border-left: 3px solid var(--danger);
+}
+
+.balance-pill.net {
+  border-left: 3px solid var(--accent);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+label.btn-file {
+  cursor: pointer;
+}
+
+.transactions-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stroke);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.transactions-table th {
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--text-muted);
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--stroke);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.transactions-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--text);
+}
+
+.transactions-table tbody tr {
+  transition: background 0.2s;
+}
+
+.transactions-table tbody tr:hover {
+  background: rgba(232, 168, 56, 0.06);
+}
+
+.transactions-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.transactions-table button {
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(240, 113, 120, 0.4);
+  background: transparent;
+  color: var(--danger);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.transactions-table button:hover {
+  background: rgba(240, 113, 120, 0.12);
+  border-color: var(--danger);
+}
+
+@media (max-width: 520px) {
+  .budget-form .row {
+    grid-template-columns: 1fr;
+  }
+}

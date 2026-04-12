@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Конвертер валют с графиком курса за 30 дней.">
+    <title>Конвертер валют — Семья & Бюджет</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/converter.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="converter-page">
+    <div class="bg-stage" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <header class="site-header">
+        <a href="index.html" class="site-logo">Семья & Бюджет</a>
+        <nav class="site-nav" aria-label="Основное меню">
+            <a href="index.html">Главная</a>
+            <a href="converter.html" class="is-active">Конвертер</a>
+            <a href="budget.html">Учёт</a>
+        </nav>
+    </header>
+
+    <div class="wrap">
+        <div class="panel" id="mainPanel">
+            <header class="head">
+                <h1>Конвертер валют</h1>
+                <p>Курсы обновляются при вводе · для графика — последние 30 дней</p>
+            </header>
+
+            <label class="field-label" for="amount">Сумма</label>
+            <div class="amount-wrap">
+                <input type="number" id="amount" min="0" step="any" placeholder="0" value="1" inputmode="decimal">
+            </div>
+
+            <div class="currency-row">
+                <div class="select-shell">
+                    <label class="field-label" for="fromCurrency">Из</label>
+                    <select id="fromCurrency" aria-label="Валюта из"></select>
+                </div>
+                <button type="button" class="swap-btn" id="swapBtn" title="Поменять валюты местами" aria-label="Поменять валюты местами">⇄</button>
+                <div class="select-shell">
+                    <label class="field-label" for="toCurrency">В</label>
+                    <select id="toCurrency" aria-label="Валюта в"></select>
+                </div>
+            </div>
+
+            <div class="result-block" id="resultBlock">
+                <div class="result-main static" id="resultMain">Введите сумму</div>
+                <div class="result-rate" id="resultRate"></div>
+            </div>
+
+            <section class="chart-section">
+                <div class="chart-head">
+                    <h2>История курса</h2>
+                    <span class="chart-badge muted" id="chartBadge">загрузка…</span>
+                </div>
+                <div class="chart-wrap">
+                    <div class="skeleton" id="chartSkeleton"></div>
+                    <canvas id="rateChart" class="hidden"></canvas>
+                    <p id="chartFallback" class="hidden"></p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="assets/js/converter.js"></script>
+</body>
+</html>

@@ -7,11 +7,11 @@
     <title>Учёт бюджета — Семья & Бюджет</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="stylesheet" href="assets/css/budget.css">
 </head>
-<body>
+<body class="budget-page">
     <div class="bg-stage" aria-hidden="true">
         <div class="orb orb-1"></div>
         <div class="orb orb-2"></div>
@@ -29,9 +29,9 @@
     </header>
 
     <main class="page-shell">
-        <section class="landing-hero" style="padding-top:0;padding-bottom:24px;">
-            <h1 style="font-size:1.65rem;">Учёт доходов и расходов</h1>
-            <p class="lead" style="margin-bottom:0;">Суммы в условных рублях. Данные в <code style="background:rgba(0,0,0,.25);padding:2px 8px;border-radius:6px;">localStorage</code> этого браузера — сделайте экспорт, если смените устройство.</p>
+        <section class="landing-hero">
+            <h1>Учёт доходов и расходов</h1>
+            <p class="lead">Суммы в условных рублях. Данные в <code>localStorage</code> этого браузера — сделайте экспорт, если смените устройство.</p>
         </section>
 
         <div class="budget-grid">
@@ -59,7 +59,7 @@
                         <label for="txCategory">Категория</label>
                         <input type="text" id="txCategory" name="category" placeholder="Например: Продукты, Зарплата" maxlength="80">
                     </div>
-                    <button type="submit" class="btn btn-primary" style="width:100%;margin-top:4px;">Добавить</button>
+                    <button type="submit" class="btn btn-primary">Добавить</button>
                 </form>
             </div>
 
@@ -81,9 +81,9 @@
                 </div>
                 <div class="toolbar">
                     <button type="button" class="btn btn-ghost" id="btnExport">Экспорт JSON</button>
-                    <label class="btn btn-ghost" style="cursor:pointer;">
+                    <label class="btn btn-ghost btn-file">
                         Импорт JSON
-                        <input type="file" id="fileImport" accept="application/json,.json" class="hidden">
+                        <input type="file" id="fileImport" accept="application/json,.json" class="visually-hidden">
                     </label>
                 </div>
                 <div class="transactions-table-wrap">

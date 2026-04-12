@@ -7,7 +7,7 @@
     <title>Конвертер валют — Семья & Бюджет</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;0,7..72,700;1,7..72,400&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css">
     <link rel="stylesheet" href="assets/css/converter.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -43,12 +43,12 @@
 
             <div class="currency-row">
                 <div class="select-shell">
-                    <label class="field-label" for="fromCurrency" style="margin-bottom:6px;">Из</label>
+                    <label class="field-label" for="fromCurrency">Из</label>
                     <select id="fromCurrency" aria-label="Валюта из"></select>
                 </div>
                 <button type="button" class="swap-btn" id="swapBtn" title="Поменять валюты местами" aria-label="Поменять валюты местами">⇄</button>
                 <div class="select-shell">
-                    <label class="field-label" for="toCurrency" style="margin-bottom:6px;">В</label>
+                    <label class="field-label" for="toCurrency">В</label>
                     <select id="toCurrency" aria-label="Валюта в"></select>
                 </div>
             </div>
@@ -66,7 +66,7 @@
                 <div class="chart-wrap">
                     <div class="skeleton" id="chartSkeleton"></div>
                     <canvas id="rateChart" class="hidden"></canvas>
-                    <p id="chartFallback" class="hidden" style="margin:0;font-size:0.85rem;color:var(--muted);text-align:center;padding:48px 12px;"></p>
+                    <p id="chartFallback" class="hidden"></p>
                 </div>
             </section>
         </div>
